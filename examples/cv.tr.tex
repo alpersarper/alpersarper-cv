@@ -18,7 +18,7 @@
 \documentclass[11pt, a4paper]{awesome-cv}
 
 % Configure page margins with geometry
-\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
+\geometry{left=1.4cm, top=.6cm, right=1.4cm, bottom=.8cm, footskip=.5cm}
 
 % Color for highlights
 % Awesome Colors: awesome-emerald, awesome-skyblue, awesome-red, awesome-pink, awesome-orange
@@ -40,6 +40,24 @@
 
 % If you would like to change the social information separator from a pipe (|) to something else
 \renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
+
+% Tighter vertical rhythm so the CV (without references) fits on one page
+\renewcommand{\acvHeaderAfterSocialSkip}{1.5mm}
+\renewcommand{\acvSectionTopSkip}{1mm}
+\renewcommand{\acvSectionContentTopSkip}{1.5mm}
+\renewcommand{\arraystretch}{0.9}
+\renewenvironment{cvitems}{%
+  \vspace{-4.0mm}
+  \begin{justify}
+  \begin{itemize}[leftmargin=2ex, nosep, noitemsep]
+    \setlength{\parskip}{2pt}
+    \renewcommand{\labelitemi}{\bullet}
+    \bodyfont\mdseries\color{text}
+}{%
+  \end{itemize}
+  \end{justify}
+  \vspace{1.0mm}
+}
 
 % Turkish hyphenation patterns (the default English ones split Turkish words wrongly).
 \usepackage{polyglossia}
