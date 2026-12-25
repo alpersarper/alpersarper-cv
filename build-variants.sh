@@ -31,6 +31,14 @@ cp "$REPO_DIR/awesome-cv.cls" "$WORK_DIR/awesome-cv.cls"
 # Drop stale build artefacts copied from the repo so latexmk always rebuilds.
 find "$WORK_DIR/examples" -maxdepth 1 -type f \( -name "*.pdf" -o -name "*.xdv" -o -name "*.fdb_latexmk" -o -name "*.fls" -o -name "*.aux" -o -name "*.log" -o -name "*.out" -o -name "*.synctex.gz" \) -delete
 
+# CV_NAMED_HERITAGE=1 names the heritage project (Virtual Projects) instead of only describing it.
+if [ "${CV_NAMED_HERITAGE:-0}" = "1" ]; then
+  for lang in en tr; do
+    f="$WORK_DIR/examples/cv.$lang.tex"
+    { echo '\def\CVNamedHeritage{}'; cat "$f"; } > "$f.tmp" && mv "$f.tmp" "$f"
+  done
+fi
+
 build() { # <tex basename without .tex> <output pdf name>
   local name="$1" out="$2"
   (cd "$WORK_DIR/examples" && latexmk -xelatex -interaction=nonstopmode -halt-on-error -quiet "$name.tex" >/dev/null)
