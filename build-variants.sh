@@ -2,7 +2,7 @@
 # Build the four CV PDF variants (EN/TR, with and without References).
 #
 # Usage: ./build-variants.sh [OUTPUT_DIR]
-#   OUTPUT_DIR defaults to ~/Desktop/Alper-Sarper-CV-2026
+#   OUTPUT_DIR defaults to ~/Desktop/CV
 #
 # The sources are never modified: everything is compiled in a temporary copy.
 # The no-references variants drop the standalone `\input{cv_xx/references.tex}`
@@ -16,8 +16,8 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-OUT_DIR="${1:-$HOME/Desktop/Alper-Sarper-CV-2026}"
-PREFIX="Alper-Sarper-CV-2026"
+OUT_DIR="${1:-$HOME/Desktop/CV}"
+PREFIX="${CV_PREFIX:-Alper-Sarper-CV-2026-v3}"
 PRIVATE_DIR="${CV_PRIVATE_DIR:-$HOME/Documents/cv-private}"
 export PATH="/opt/homebrew/bin:/Library/TeX/texbin:$PATH"
 
