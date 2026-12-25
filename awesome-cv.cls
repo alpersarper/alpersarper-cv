@@ -71,7 +71,8 @@
 % Needed to manage fonts
 \RequirePackage[quiet]{fontspec}
 % To support LaTeX quoting style
-\defaultfontfeatures{Ligatures=TeX}
+% NoCommon keeps fi/ffi as separate letters so applicant tracking systems can read the text
+\defaultfontfeatures{Renderer=OpenType,Ligatures={TeX,NoCommon}}
 % Needed to manage math fonts
 \RequirePackage{unicode-math}
 % Needed to use icons from font-awesome
