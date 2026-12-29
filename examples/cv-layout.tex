@@ -1,6 +1,8 @@
 % Page layout shared by the English and Turkish CVs. Loaded after the class.
 % One scale for the whole page: name 27, section 12, role 10, body 9, dates 8.6, contacts 8.4 (pt).
 \geometry{left=1.35cm, top=.9cm, right=1.35cm, bottom=.6cm, footskip=.3cm}
+% The one accent colour: company names and the title.
+\definecolor{awesome}{HTML}{1F3B63}
 \setlength{\parskip}{0pt}\frenchspacing\AtBeginDocument{\frenchspacing\fontsize{9pt}{\cvlead}\selectfont}
 \newcommand{\cvbody}{\fontsize{9pt}{\cvlead}\bodyfont\mdseries\upshape\color{text}}
 \newcommand{\cvsmall}{\fontsize{8.6pt}{\cvlead}\bodyfont\mdseries\upshape\color{graytext}}
@@ -37,7 +39,7 @@
   \begin{itemize}[leftmargin=1.25em, labelsep=.55em, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=\cvbulletgap]
     \renewcommand{\labelitemi}{\textcolor{graytext}{\textbullet}}\hyphenpenalty=10000\raggedright}{\end{itemize}}
 % Dates stand in their own column, so no text ever runs under them.
-% Every block starts with the company in red; roles are black, the city and the way of working grey.
+% Every block starts with the company in the accent colour; roles are black, the city and the way of working grey.
 \newcommand{\cvheadline}[2]{{\fontsize{10pt}{\cvlead}\bodyfont\bfseries\color{#1}#2}}
 \newcommand{\cvplace}[1]{\ifstrempty{#1}{}{\cvsmall\enspace\enspace #1}}
 \newif\ifcvgroup
