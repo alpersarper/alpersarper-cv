@@ -31,7 +31,8 @@
   \enspace{\color{lightgray}\vhrulefill{0.5pt}}\par\nobreak\vspace{\cvsectionaftergap}}
 \renewenvironment{cvparagraph}{\cvbody\raggedright\noindent\ignorespaces}{\par}
 \newcommand{\cvrow}[2]{\noindent\parbox[t]{\cvside}{\raggedright\leavevmode #1\strut}\parbox[t]{\dimexpr\textwidth-\cvside}{\raggedright\leavevmode #2}\par}
-\renewenvironment{cvskills}{}{}
+% The dot of a capital I would otherwise push its row down.
+\renewenvironment{cvskills}{\par\lineskiplimit=-5pt}{\par}
 \renewcommand*{\cvskill}[2]{\noindent\makebox[\cvside][l]{\cvbody\bfseries #1}{\cvbody #2}\strut\par\vspace{1.2pt}}
 \newif\ifcvfirst
 \renewenvironment{cventries}{\cvfirsttrue}{}
