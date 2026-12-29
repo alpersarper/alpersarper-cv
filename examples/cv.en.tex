@@ -17,9 +17,6 @@
 % A4 paper size by default, use 'letterpaper' for US letter
 \documentclass[11pt, a4paper]{awesome-cv}
 
-% Configure page margins with geometry
-\geometry{left=1.4cm, top=.9cm, right=1.4cm, bottom=.5cm, footskip=.3cm}
-
 % Color for highlights
 % Awesome Colors: awesome-emerald, awesome-skyblue, awesome-red, awesome-pink, awesome-orange
 %                 awesome-nephritis, awesome-concrete, awesome-darknight
@@ -38,29 +35,10 @@
 % Set false if you don't want to highlight section with awesome color
 \setbool{acvSectionColorHighlight}{false}
 
-% If you would like to change the social information separator from a pipe (|) to something else
-\renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
-
-% Tighter vertical rhythm so the CV (without references) fits on one page
-\renewcommand{\acvHeaderAfterSocialSkip}{1.5mm}
-\renewcommand{\acvSectionTopSkip}{3mm}
-% Left-aligned text keeps word spaces intact when an ATS extracts the text
-\AtBeginEnvironment{cvparagraph}{\raggedright}
-\renewcommand{\acvSectionContentTopSkip}{1.5mm}
-\renewcommand{\arraystretch}{0.9}
-\renewenvironment{cvitems}{%
-  \vspace{-4.0mm}
-  \begin{flushleft}
-  \begin{itemize}[leftmargin=2ex, nosep, noitemsep]
-    \setlength{\parskip}{3pt}\hyphenpenalty=5000
-    \renewcommand{\labelitemi}{\bullet}
-    \bodyfont\mdseries\color{text}
-}{%
-  \end{itemize}
-  \end{flushleft}
-  \vspace{-1mm}
-}
-
+\input{cv-layout.tex}
+% English runs shorter than Turkish: use the room for wider gaps.
+\renewcommand{\cventrygap}{10pt}
+\renewcommand{\cvsectiongap}{12.5pt}
 
 %-------------------------------------------------------------------------------
 %	PERSONAL INFORMATION
@@ -70,8 +48,8 @@
 % \photo{./examples/profile.png}
 \name{Alper}{Sarper}
 % \position{Frontend Lead{\enskip\cdotp\enskip}Senior Frontend Engineer}
-\position{Full-Stack Software Engineer}
-\address{Istanbul, Turkey}
+\position{Full-Stack Software Engineer{\color{graytext}\enspace·\enspace Istanbul, Turkey}}
+
 
 \mobile{+90 542 646 73 05}
 \makeatletter\def\@teluri{tel:+905426467305}\makeatother
@@ -131,7 +109,6 @@
 
 \input{cv_en/education.tex}
 
-\newpage
 \input{cv_en/references.tex}
 
 

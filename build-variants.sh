@@ -5,10 +5,9 @@
 #   OUTPUT_DIR defaults to ~/Desktop/CV
 #
 # The sources are never modified: everything is compiled in a temporary copy.
-# The no-references variants drop the standalone `\input{cv_xx/references.tex}`
-# line together with the standalone `\newpage` line right before it.
+# The no-references variants are the sources as they are: they end with the
+# one-line "available upon request" note in cv_xx/references.tex.
 #
-# The public repo only carries "Available upon request" in references.tex.
 # For the full variants, referee contact details are read from a private file
 # outside the repo: $CV_PRIVATE_DIR/references-<lang>.tex
 # (default ~/Documents/cv-private). If it is missing, the full variant keeps
@@ -48,27 +47,16 @@ build() { # <tex basename without .tex> <output pdf name>
 
 for lang in en tr; do
   LANG_UP="$(echo "$lang" | tr '[:lower:]' '[:upper:]')"
-  src="$WORK_DIR/examples/cv.$lang.tex"
+  # Built first, while references.tex is still the public note.
+  build "cv.$lang" "$PREFIX-$LANG_UP-no-references.pdf"
 
   private_refs="$PRIVATE_DIR/references-$lang.tex"
   if [ -f "$private_refs" ]; then
-    cp "$private_refs" "$WORK_DIR/examples/cv_$lang/references.tex"
+    # The referees go on their own page.
+    { echo '\newpage'; cat "$private_refs"; } > "$WORK_DIR/examples/cv_$lang/references.tex"
   else
     echo "warning: $private_refs not found; $LANG_UP full variant uses the public references placeholder" >&2
   fi
   build "cv.$lang" "$PREFIX-$LANG_UP.pdf"
 
-  # No-references variant: remove the `\newpage` + `\input{cv_xx/references.tex}` pair.
-  noref="$WORK_DIR/examples/cv.$lang.noref.tex"
-  awk -v ref="\\\\input{cv_${lang}/references.tex}" '
-    $0 == "\\newpage" { held = $0; next }
-    held != "" { if ($0 == ref) { held = ""; next } print held; held = "" }
-    $0 == ref { next }
-    { print }
-    END { if (held != "") print held }
-  ' "$src" > "$noref"
-  if grep -q "references.tex" "$noref" && grep -qE '^\\input\{cv_'"$lang"'/references\.tex\}$' "$noref"; then
-    echo "error: references input still present in $noref" >&2; exit 1
-  fi
-  build "cv.$lang.noref" "$PREFIX-$LANG_UP-no-references.pdf"
 done
