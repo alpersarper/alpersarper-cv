@@ -1,7 +1,7 @@
 % Page layout shared by the English and Turkish CVs. Loaded after the class.
 % One scale for the whole page: name 27, section 12, role 10, body and contacts 9, dates 8.6 (pt).
 \geometry{left=1.35cm, top=.9cm, right=1.35cm, bottom=.6cm, footskip=.3cm}
-% The one accent colour: company names and the line under links.
+% The one accent colour: the title, company names and the line under links.
 \definecolor{awesome}{HTML}{1B5FAA}
 \setlength{\parskip}{0pt}\frenchspacing\AtBeginDocument{\frenchspacing\fontsize{9pt}{\cvlead}\selectfont}
 \newcommand{\cvbody}{\fontsize{9pt}{\cvlead}\bodyfont\mdseries\upshape\color{text}}
@@ -17,10 +17,10 @@
 
 \renewcommand*{\headerfirstnamestyle}[1]{{\fontsize{27pt}{27pt}\headerfontlight\color{graytext} #1}}
 \renewcommand*{\headerlastnamestyle}[1]{{\fontsize{27pt}{27pt}\headerfont\bfseries\color{text} #1}}
-\renewcommand*{\headerpositionstyle}[1]{{\fontsize{10pt}{13pt}\bodyfont\color{text} #1}}
+\renewcommand*{\headerpositionstyle}[1]{{\fontsize{10pt}{13pt}\bodyfont\color{awesome} #1}}
 \renewcommand*{\headeraddressstyle}[1]{{\fontsize{8.6pt}{12pt}\bodyfont\color{graytext} #1}}
-% The contacts are links: dark text on a blue line. Blue text is kept for company names,
-% which are not links, so the two are never mistaken for each other.
+% The contacts are links: dark text on a blue line. Blue text is kept for the title and
+% company names, which are not links, so the two are never mistaken for each other.
 \let\cvorighref\href
 \newcommand{\cvlink}[1]{{\color{text}\setbox0\hbox{#1}\rlap{\raisebox{-2.2pt}{\color{awesome}\rule{\wd0}{.55pt}}}\box0}}
 \newcommand{\cvhref}[2]{\cvorighref{#1}{\cvlink{#2}}}
