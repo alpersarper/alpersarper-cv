@@ -1,15 +1,16 @@
 % Page layout shared by the English and Turkish CVs. Loaded after the class.
 % One scale for the whole page: name 27, section 12, role 10, body 9, dates 8.6, contacts 8.4 (pt).
-\geometry{left=1.35cm, top=.95cm, right=1.35cm, bottom=.75cm, footskip=.3cm}
-\setlength{\parskip}{0pt}\frenchspacing\AtBeginDocument{\frenchspacing}
+\geometry{left=1.35cm, top=.9cm, right=1.35cm, bottom=.6cm, footskip=.3cm}
+\setlength{\parskip}{0pt}\frenchspacing\AtBeginDocument{\frenchspacing\fontsize{9pt}{\cvlead}\selectfont}
 \newcommand{\cvbody}{\fontsize{9pt}{\cvlead}\bodyfont\mdseries\upshape\color{text}}
 \newcommand{\cvsmall}{\fontsize{8.6pt}{\cvlead}\bodyfont\mdseries\upshape\color{graytext}}
 \newcommand{\cvlead}{11.5pt}
-\newcommand{\cventrygap}{8pt}
+\newcommand{\cventrygap}{9pt}
+\newcommand{\cvrolegap}{5pt}
 \newcommand{\cvbulletgap}{2pt}
 \newcommand{\cvheadgap}{2.5pt}
 \newcommand{\cvsectiongap}{10pt}
-\newcommand{\cvsectionaftergap}{5pt}
+\newcommand{\cvsectionaftergap}{5.5pt}
 \newlength{\cvside}\setlength{\cvside}{3.3cm}
 
 \renewcommand*{\headerfirstnamestyle}[1]{{\fontsize{27pt}{27pt}\headerfontlight\color{graytext} #1}}
@@ -29,13 +30,22 @@
 \renewenvironment{cvparagraph}{\cvbody\raggedright\noindent\ignorespaces}{\par}
 \newcommand{\cvrow}[2]{\noindent\parbox[t]{\cvside}{\raggedright\leavevmode #1\strut}\parbox[t]{\dimexpr\textwidth-\cvside}{\raggedright\leavevmode #2}\par}
 \renewenvironment{cvskills}{}{}
-\renewcommand*{\cvskill}[2]{\cvrow{\cvbody\bfseries #1}{\cvbody #2}}
+\renewcommand*{\cvskill}[2]{\cvrow{\cvbody\bfseries #1}{\cvbody #2\strut}\vspace{1.1pt}}
 \newif\ifcvfirst
 \renewenvironment{cventries}{\cvfirsttrue}{}
 \renewenvironment{cvitems}{%
   \begin{itemize}[leftmargin=1.25em, labelsep=.55em, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=\cvbulletgap]
     \renewcommand{\labelitemi}{\textcolor{graytext}{\textbullet}}\hyphenpenalty=10000\raggedright}{\end{itemize}}
-% Dates and city stand in their own column, so no text ever runs under them.
-\renewcommand*{\cventry}[5]{\ifcvfirst\cvfirstfalse\else\vspace{\cventrygap}\fi
-  \cvrow{\cvsmall\color{text}#4\ifstrempty{#3}{}{\\ \cvsmall #3}}{\ifstrempty{#1}{}{{\fontsize{10pt}{\cvlead}\bodyfont\bfseries\color{text}#1}{\cvbody\color{graytext}\enspace·\enspace\color{awesome}#2}\par\vspace{\cvheadgap}}\cvbody #5\par\ifdim\prevdepth<2.6pt\ifdim\prevdepth>-1pt\kern\dimexpr2.6pt-\prevdepth\relax\fi\fi}}
+% Dates stand in their own column, so no text ever runs under them.
+% Every block starts with the company in red; roles are black, the city and the way of working grey.
+\newcommand{\cvheadline}[2]{{\fontsize{10pt}{\cvlead}\bodyfont\bfseries\color{#1}#2}}
+\newcommand{\cvplace}[1]{\ifstrempty{#1}{}{\cvsmall\enspace\enspace #1}}
+\newif\ifcvgroup
+\newcommand{\cvgap}{\ifcvfirst\cvfirstfalse\else\vspace{\ifcvgroup\cvrolegap\else\cventrygap\fi}\fi}
+\renewcommand*{\cventry}[5]{\cvgap
+  \cvrow{\cvsmall\color{text}#4}{\ifstrempty{#1}{}{\ifstrempty{#2}{}{\cvheadline{awesome}{#2}{\cvbody\color{graytext}\enspace·\enspace}}\cvheadline{text}{#1}\cvplace{#3}\par\vspace{\cvheadgap}}\cvbody #5\par\ifdim\prevdepth<2.6pt\ifdim\prevdepth>-1pt\kern\dimexpr2.6pt-\prevdepth\relax\fi\fi}}
+% Several roles in one company: \cvcompany{name}{place}{whole period}, the roles, \cvcompanyend
+\newcommand{\cvcompany}[3]{\cvgap
+  \cvrow{\cvsmall\bfseries\color{text}#3}{\cvheadline{awesome}{#1}\cvplace{#2}}\cvgrouptrue}
+\newcommand{\cvcompanyend}{\cvgroupfalse}
 \newcommand{\cvnote}[1]{\par\vspace{\cvsectiongap}{\centering\cvsmall #1\par}}
